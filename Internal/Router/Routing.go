@@ -7,12 +7,12 @@ import (
 )
 
 type Routing struct {
-	invhand *Handler.CustomersHandler
+	cushand *Handler.CustomersHandler
 }
 
 func NewRouting() *Routing {
 	return &Routing{
-		invhand: Handler.NewInventoryHandler(),
+		cushand: Handler.NewCustomerHandler(),
 	}
 }
 
@@ -20,10 +20,11 @@ func NewRouter() *mux.Router {
 
 	r := mux.NewRouter()
 
-	r.HandleFunc("/GET/customers", NewRouting().invhand.GetCustomers).Methods("GET")
-	// r.HandleFunc("/Get/inventories/:id", Handler.GetInventoryByID).Methods("GET")
-	// r.HandleFunc("/POST/inventories", Handler.PostInventory).Methods("POST")
-	// r.HandleFunc("/PUT/inventories/:id", Handler.UpdateInvetory).Methods("PUT")
-	// r.HandleFunc("/DELETE/inventories/:id", Handler.DeleteInvetory).Methods("DELETE")
+	r.HandleFunc("/GET/customers", NewRouting().cushand.GetCustomers).Methods("GET")
+	r.HandleFunc("/Get/customers/:id", NewRouting().cushand.GetCustomersByID).Methods("GET")
+	r.HandleFunc("/POST/customers", NewRouting().cushand.CreateCustomer).Methods("POST")
+	r.HandleFunc("/PUT/customers/:id", NewRouting().cushand.UpdateCustomer).Methods("PUT")
+	r.HandleFunc("/DELETE/customers/:id", NewRouting().cushand.DeleteCustomer).Methods("DELETE")
+
 	return r
 }

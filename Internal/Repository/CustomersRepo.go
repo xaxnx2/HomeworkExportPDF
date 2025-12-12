@@ -10,7 +10,7 @@ type CustomersRepositorySQL struct {
 	*BaseRepository
 }
 
-func NewCustomersRepository() *CustomersRepositorySQL {
+func NewCustomerRepository() *CustomersRepositorySQL {
 	return &CustomersRepositorySQL{
 		BaseRepository: NewBaseRepository(),
 	}
@@ -89,7 +89,7 @@ func (r *CustomersRepositorySQL) UpdateCustomer(id int, name string, email strin
 	name = $1,
 	email = $2,
 	updated_at = NOW()
-	WHERE id = $4
+	WHERE id = $3
 	`
 	_, err := r.db.Exec(query, name, email, id)
 	if err != nil {
