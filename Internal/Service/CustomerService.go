@@ -14,9 +14,9 @@ type CustomersService struct {
 	invRepo *Repository.CustomersRepositorySQL
 }
 
-func NewInventoryService() *CustomersService {
+func NewCustomerService() *CustomersService {
 	return &CustomersService{
-		invRepo: Repository.NewCustomersRepository(),
+		invRepo: Repository.NewCustomerRepository(),
 	}
 }
 
@@ -38,7 +38,7 @@ func (s *CustomersService) CreateCustomer(name string, email string) error {
 }
 
 func (s *CustomersService) UpdateCustomer(id int, name string, email string) error {
-	if name == "" && email == "" && id == 0 {
+	if (name == "" && email == "") || id == 0 {
 		return errors.New("name, email and id are empty or one of the fields is missing/empty")
 	}
 	return s.invRepo.UpdateCustomer(id, name, email)
